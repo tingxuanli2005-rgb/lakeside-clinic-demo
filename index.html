@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointment Desk | Lakeside Family Clinic</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <p class="clinic-name">Lakeside Family Clinic · Kingston, ON</p>
+        <h1>Appointment Desk</h1>
+      </div>
+      <nav aria-label="Page sections">
+        <a href="#intake">Phone intake</a>
+        <a href="#dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="intake" aria-labelledby="intake-heading">
+      <h2 id="intake-heading">Phone intake</h2>
+
+      <form id="appointment-form">
+        <fieldset>
+          <legend>Patient details</legend>
+          <div class="fields">
+            <label>Patient Name
+              <input id="patient-name" type="text" required minlength="2">
+            </label>
+            <label>Date of Birth
+              <input id="birth-date" type="date" required>
+            </label>
+            <label>Patient ID
+              <input id="patient-id" type="text" inputmode="numeric" required placeholder="123456">
+            </label>
+            <div class="feature full" id="patient-lookup" hidden>
+              <h3>Returning patient lookup</h3>
+              <p id="patient-match"></p>
+              <button id="use-patient-details" type="button" class="secondary">Use these details</button>
+            </div>
+            <label>Contact Number
+              <input id="contact-number" type="text" inputmode="numeric" required placeholder="6135551234">
+            </label>
+            <label>Email Address
+              <input id="email-address" type="text" inputmode="email" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Appointment details</legend>
+          <div class="fields">
+            <label>Doctor Selection
+              <select id="doctor" required>
+                <option value="">Select a doctor</option>
+              </select>
+            </label>
+            <label>Appointment Date
+              <input id="appointment-date" type="date" required>
+            </label>
+            <label>Appointment Time
+              <input id="appointment-time" type="time" required>
+            </label>
+            <label>Reason for Visit
+              <input id="reason" type="text" required placeholder="e.g. Follow-up">
+            </label>
+          </div>
+          <details id="schedule">
+            <summary>Doctor schedule and open times</summary>
+            <p class="help">Quick-select slots run weekdays from 9:00 a.m. to 5:00 p.m., every 30 minutes.</p>
+            <div id="schedule-content"></div>
+          </details>
+        </fieldset>
+
+        <fieldset>
+          <legend>Medical notes</legend>
+          <div class="fields">
+            <label class="full">Allergies
+              <input id="allergies" type="text" required placeholder="List allergies or enter None known">
+            </label>
+            <label class="full">Special Notes <span class="help">(optional, 200 characters max)</span>
+              <textarea id="notes" maxlength="200" rows="2"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset" class="secondary">Clear</button>
+          <button type="button" id="generate-script" class="secondary">Generate confirmation script</button>
+        </div>
+        <p id="confirmation-script" class="feature" role="status" hidden></p>
+        <p id="intake-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" id="dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Appointment dashboard</h2>
+      <div class="fields filters">
+        <label>Filter by doctor
+          <select id="filter-doctor"><option value="">All doctors</option></select>
+        </label>
+        <label>Filter by date
+          <input id="filter-date" type="date">
+        </label>
+        <label>Sort by
+          <select id="sort-order">
+            <option value="date">Appointment date and time</option>
+            <option value="doctor">Doctor</option>
+          </select>
+        </label>
+      </div>
+      <p id="appointment-count" class="count" role="status"></p>
+
+      <section class="feature" aria-labelledby="workload-heading">
+        <h3 id="workload-heading">Daily workload by doctor</h3>
+        <p class="help" id="workload-caption"></p>
+        <ul id="workload-list" class="workload-list"></ul>
+      </section>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Appointment records">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Appointment ID</th><th scope="col">Patient Name</th>
+              <th scope="col">Date of Birth</th><th scope="col">Patient ID</th>
+              <th scope="col">Contact Number</th><th scope="col">Doctor</th>
+              <th scope="col">Date and Time</th><th scope="col">Allergies</th>
+              <th scope="col">Reason for Visit</th>
+            </tr>
+          </thead>
+          <tbody id="appointment-rows"></tbody>
+        </table>
+      </div>
+
+      <form id="delete-form" class="delete-form">
+        <label>Appointment ID to delete
+          <input id="delete-id" type="text" placeholder="APT001" spellcheck="false">
+        </label>
+        <button type="submit" class="danger">Delete</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+:root {
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #162c38;
+  background: #edf3f5;
+  --teal: #145c59;
+  --outline: #b2c3ca;
+  --quiet: #4c626d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.site-header { background: #133b47; color: #fff; }
+.header-content, main { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.header-content { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem; }
+.clinic-name { margin: 0; color: #c6dfdf; font-size: .9rem; }
+h1 { margin: .2rem 0 0; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.18; }
+nav { display: flex; gap: .65rem 1.1rem; flex-wrap: wrap; }
+nav a { color: #fff; text-underline-offset: .25em; }
+
+main { display: grid; gap: 1.25rem; padding-block: 1.5rem 2rem; }
+.card { min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: #fff; border: 1px solid #d0dfe3; border-radius: .85rem; }
+h2 { font-size: 1.45rem; margin: 0 0 1.2rem; }
+h3 { font-size: 1rem; margin: 0 0 .35rem; }
+fieldset { min-width: 0; border: 0; border-top: 1px solid #d8e3e6; margin: 0 0 1.35rem; padding: .75rem 0 0; }
+legend { padding: 0 .55rem 0 0; font-weight: 700; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+.filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.full { grid-column: 1 / -1; }
+
+label { display: grid; gap: .3rem; align-content: start; font-weight: 600; }
+label .help { display: inline; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { background: #fff; color: inherit; border: 1px solid var(--outline); border-radius: .4rem; width: 100%; min-width: 0; min-height: 2.65rem; padding: .48rem .65rem; }
+textarea { resize: vertical; }
+:focus-visible { outline: 3px solid #177e80; outline-offset: 3px; }
+nav a:focus-visible { outline-color: #afe3d9; }
+
+.actions, .delete-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+button { cursor: pointer; border: 1px solid transparent; border-radius: .4rem; background: var(--teal); color: white; padding: .5rem .9rem; min-height: 2.65rem; font-weight: 650; }
+button:hover { filter: brightness(.92); }
+.secondary { background: #eef6f5; border-color: #a7c5c4; color: #104844; }
+.danger { color: #842d36; background: #fff6f6; border-color: #cfaab0; }
+
+.feature, details { background: #f3f8f8; border: 1px solid #c9dedd; border-radius: .55rem; padding: .9rem; overflow-wrap: anywhere; }
+details { margin-top: .9rem; }
+summary { cursor: pointer; font-weight: 650; }
+.help { color: var(--quiet); font-size: .9rem; font-weight: normal; margin: 0; }
+details .help { margin-top: .4rem; }
+.feature p:not(.help) { margin: .2rem 0 .65rem; }
+.status:empty { display: none; }
+.status, .count { color: #184b49; font-weight: 650; }
+.slots { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .5rem 0; }
+.slot-booked, .slot-selected { padding: .45rem .6rem; border-radius: .4rem; }
+.slot-booked { color: #56636a; background: #e4ebec; }
+.slot-selected { border: 2px solid var(--teal); }
+.workload-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .6rem; padding: 0; margin: .65rem 0 0; list-style: none; }
+.workload-list li { background: #fff; border: 1px solid #d8e6e9; border-radius: .35rem; padding: .55rem .7rem; }
+.workload-list strong { display: block; }
+
+.table-scroll { overflow: auto; margin-top: 1rem; border: 1px solid #d1e0e4; border-radius: .45rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+th { background: #e8f0f1; white-space: nowrap; }
+th, td { padding: .67rem .62rem; border-bottom: 1px solid #dce6e9; vertical-align: top; }
+td:nth-child(-n+7) { white-space: nowrap; }
+td:nth-child(n+8) { min-width: 8rem; overflow-wrap: anywhere; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #f7fafb; }
+.delete-form { margin-top: 1rem; }
+
+@media (max-width: 620px) {
+  .header-content { align-items: flex-start; flex-direction: column; }
+  .fields, .filters { grid-template-columns: 1fr; }
+}
